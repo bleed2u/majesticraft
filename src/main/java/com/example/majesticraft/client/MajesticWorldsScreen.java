@@ -247,7 +247,7 @@ public final class MajesticWorldsScreen extends MajesticListScreen {
                     load();
                 }
                 mc.setScreen(this);
-            }));
+            }, session));
         } catch (Exception ex) {
             load();
         }
