@@ -1,0 +1,74 @@
+{
+ "revolver_shot": {
+  "subtitle": "subtitles.majesticraft.revolver_shot",
+  "sounds": [
+   "majesticraft:revolver_shot"
+  ]
+ },
+ "rifle_shot": {
+  "subtitle": "subtitles.majesticraft.rifle_shot",
+  "sounds": [
+   "majesticraft:rifle_shot"
+  ]
+ },
+ "rifle_reload": {
+  "subtitle": "subtitles.majesticraft.rifle_reload",
+  "sounds": [
+   "majesticraft:rifle_reload"
+  ]
+ },
+ "revolver_reload": {
+  "subtitle": "subtitles.majesticraft.revolver_reload",
+  "sounds": [
+   "majesticraft:revolver_reload"
+  ]
+ },
+ "empty": {
+  "subtitle": "subtitles.majesticraft.empty",
+  "sounds": [
+   "majesticraft:empty"
+  ]
+ },
+ "whistle": {
+  "subtitle": "subtitles.majesticraft.whistle",
+  "sounds": [
+   "majesticraft:whistle"
+  ]
+ },
+ "ui_tab": {
+  "sounds": [
+   "majesticraft:ui_tab"
+  ]
+ },
+ "ui_confirm": {
+  "sounds": [
+   "majesticraft:ui_confirm"
+  ]
+ },
+ "ui_back": {
+  "sounds": [
+   "majesticraft:ui_back"
+  ]
+ },
+ "ui_marker": {
+  "sounds": [
+   "majesticraft:ui_marker"
+  ]
+ },
+ "ui_open": {
+  "sounds": [
+   "majesticraft:ui_open"
+  ]
+ },
+ "ui_close": {
+  "sounds": [
+   "majesticraft:ui_close"
+  ]
+ },
+ "gun_draw": {
+  "subtitle": "subtitles.majesticraft.gun_draw",
+  "sounds": [
+   "majesticraft:gun_draw"
+  ]
+ }
+}
