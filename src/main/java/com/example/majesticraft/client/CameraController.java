@@ -158,7 +158,11 @@ public final class CameraController {
         float side = input.movementSideways;                       // positive = left
         float length = (float) Math.sqrt(forward * forward + side * side);
         float keys = Math.min(1.0F, length);                       // below 1 while sneaking / using an item
-        boolean aiming = active && facingCamera(client);
+        // while the slide runs the character faces the camera, like when aiming
+        boolean aiming = active && (facingCamera(client) || GtaMovement.sliding());
+        // a gun in the hand and a mouse button held: aimed (slow) walking, in first person as well
+        boolean gunAim = ShootInput.holdsGun(client) && client.currentScreen == null
+                && (client.options.useKey.isPressed() || client.options.attackKey.isPressed());
         // by default the direction is given relative to the character (first person, aiming): vanilla strafing
         float dirF = length > 1.0E-4F ? forward / length : 0.0F;
         float dirS = length > 1.0E-4F ? side / length : 0.0F;
@@ -195,7 +199,8 @@ public final class CameraController {
             GtaMovement.clearBoost(player);
         }
         if (gta) {
-            GtaMovement.apply(client, player, input, dirF, dirS, keys, penalty, aiming);
+            GtaMovement.apply(client, player, input, dirF, dirS, keys, penalty, aiming, gunAim, forward, side,
+                    ShootInput.holdsGun(client));
         } else if (active && !aiming) {
             input.movementForward = keys;                          // free look without the gaits (flying in creative)
             input.movementSideways = 0.0F;

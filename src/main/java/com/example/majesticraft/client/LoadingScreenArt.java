@@ -128,6 +128,12 @@ public final class LoadingScreenArt {
         return width;
     }
 
+    /** Width of {@link #drawPixelLogo} for the same height (0 if the picture is missing). */
+    public static int pixelLogoWidth(int height) {
+        Art art = pixelLogoArt();
+        return art == null ? 0 : art.width * Math.max(1, Math.round(height / (float) art.height));
+    }
+
     /** The pixel-font logo for the menus, about {@code height} GUI pixels tall; returns its width. */
     public static int drawPixelLogo(DrawContext c, int x, int y, int height) {
         Art art = pixelLogoArt();

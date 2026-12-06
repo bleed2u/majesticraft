@@ -3,7 +3,7 @@
   "id": "majesticraft",
   "version": "${version}",
   "name": "Majesticraft",
-  "description": "GTA V inspired movement, articulated player animations, weapons and HUD.",
+  "description": "Revolver MK2, Carbine Rifle, GTA V style third-person camera, movement and HUD.",
   "license": "All-Rights-Reserved",
   "icon": "assets/majesticraft/icon.png",
   "environment": "*",
@@ -20,8 +20,7 @@
     "minecraft": "~1.20.1",
     "java": ">=17",
     "fabric-api": "*",
-    "player-animator": "*",
-    "bendy-lib": ">=4.0.0"
+    "player-animator": "*"
   },
   "mixins": [
     "majesticraft.mixins.json"

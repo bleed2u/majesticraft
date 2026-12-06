@@ -124,5 +124,7 @@
   "menu.majesticraft.delete_server_warn": "\"%s\" will be removed from the list.",
   "menu.majesticraft.pinging": "Pinging...",
   "menu.majesticraft.cannot_resolve": "Unknown server address",
-  "menu.majesticraft.cannot_connect": "Can't connect to the server"
+  "menu.majesticraft.cannot_connect": "Can't connect to the server",
+  "menu.majesticraft.hud_online": "Online: %s",
+  "menu.majesticraft.hud_single": "Singleplayer"
 }

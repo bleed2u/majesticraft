@@ -124,5 +124,7 @@
   "menu.majesticraft.delete_server_warn": "«%s» будет убран из списка.",
   "menu.majesticraft.pinging": "Опрос сервера...",
   "menu.majesticraft.cannot_resolve": "Неизвестный адрес сервера",
-  "menu.majesticraft.cannot_connect": "Не удаётся подключиться к серверу"
+  "menu.majesticraft.cannot_connect": "Не удаётся подключиться к серверу",
+  "menu.majesticraft.hud_online": "Онлайн: %s",
+  "menu.majesticraft.hud_single": "Одиночная игра"
 }
