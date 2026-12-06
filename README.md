@@ -254,3 +254,15 @@ Majesticraft разработан для Minecraft Java Edition с исполь�
 **MAJESTICRAFT** · Made for Minecraft Java Edition
 
 </div>
+
+## F2 menu (new)
+- **F2** opens the main menu (`MajesticMenuScreen`), F2 / Esc closes it. The vanilla screenshot key, which was also F2,
+  is moved to Print Screen once at the first start (only if it was still the default).
+- Sidebar with sections (Character, Animations, Quests, Events, Support, Shop, Mini-games, Game statistics,
+  Server rules, Settings), top bar with the page title and the cash / bank balance.
+- Pages with real data: character (health, armor, position, money), statistics, transport distances, property
+  (weapons with ammo), skills and jobs (from the vanilla statistics), quests (from statistics), achievements
+  (the vanilla window), calendar, the shop (buys with cash, price list on the server: `ShopCatalog`), currency
+  (deposit / withdraw through `/deposit` and `/withdraw`), game statistics, rules, and all settings (`SettingsPanel`).
+- Events, Support, Mini-games, Factions, poses / dances have the place in the layout and say that they are empty.
+- HUD: the logo, "online / server" and the time / date / money block are smaller and more compact.

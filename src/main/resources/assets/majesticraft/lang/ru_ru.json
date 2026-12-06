@@ -126,5 +126,8 @@
   "menu.majesticraft.cannot_resolve": "Неизвестный адрес сервера",
   "menu.majesticraft.cannot_connect": "Не удаётся подключиться к серверу",
   "menu.majesticraft.hud_online": "Онлайн: %s",
-  "menu.majesticraft.hud_single": "Одиночная игра"
+  "menu.majesticraft.hud_single": "Одиночная игра",
+  "key.majesticraft.menu": "Открыть главное меню",
+  "menu.majesticraft.shop_no_money": "Недостаточно наличных",
+  "menu.majesticraft.shop_bought": "Куплено: %s x%s"
 }

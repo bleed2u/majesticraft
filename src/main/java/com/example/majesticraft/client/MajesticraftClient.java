@@ -23,6 +23,8 @@ public class MajesticraftClient implements ClientModInitializer {
     private static KeyBinding reloadKey;
     private static KeyBinding whistleKey;
     private static KeyBinding shoulderKey;
+    /** F2: the main menu. The vanilla screenshot key (also F2) is moved to Print Screen once. */
+    public static KeyBinding menuKey;
 
     @Override
     public void onInitializeClient() {
@@ -47,6 +49,11 @@ public class MajesticraftClient implements ClientModInitializer {
                 InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, "category.majesticraft"));
         shoulderKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.majesticraft.shoulder",
                 InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_X, "category.majesticraft"));
+
+        menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.majesticraft.menu",
+                InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F2, "category.majesticraft"));
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED
+                .register(MajesticraftClient::moveScreenshotKey);
 
         ClientPlayNetworking.registerGlobalReceiver(com.example.majesticraft.economy.Economy.SYNC_PACKET,
                 (client, handler, buf, responseSender) -> {
@@ -101,6 +108,11 @@ public class MajesticraftClient implements ClientModInitializer {
                     ClientPlayNetworking.send(MajesticraftMod.RELOAD_PACKET, PacketByteBufs.empty());
                 }
             }
+            while (menuKey.wasPressed()) {
+                if (MajesticMenuScreen.enabled && client.player != null && client.currentScreen == null) {
+                    client.setScreen(new MajesticMenuScreen());
+                }
+            }
             while (shoulderKey.wasPressed()) {
                 CameraController.swapShoulder();
             }
@@ -108,6 +120,25 @@ public class MajesticraftClient implements ClientModInitializer {
 
         HudRenderCallback.EVENT.register(HudRenderer::render);
         HudRenderCallback.EVENT.register(com.example.majesticraft.client.inv.QuickSlots::render);
+    }
+
+    /** F2 opens the menu, so the screenshot key goes to Print Screen (only if it still is the default F2). */
+    private static void moveScreenshotKey(MinecraftClient client) {
+        try {
+            java.nio.file.Path marker = CustomImages.folder().resolve("menu_f2.flag");
+            if (java.nio.file.Files.exists(marker)) {
+                return;
+            }
+            if (client.options.screenshotKey.isDefault()) {
+                client.options.screenshotKey.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(GLFW.GLFW_KEY_PRINT_SCREEN));
+                KeyBinding.updateKeysByCode();
+                client.options.write();
+            }
+            java.nio.file.Files.createDirectories(marker.getParent());
+            java.nio.file.Files.writeString(marker, "1");
+        } catch (java.io.IOException | RuntimeException e) {
+            // not fatal: the key can be changed in the controls
+        }
     }
 
     /** Third person with a gun: the body turns where the crosshair points, like in a shooter. */

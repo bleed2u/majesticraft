@@ -28,7 +28,7 @@ public final class HudRenderer {
     private static final int MAP_W = 112;
     private static final int MAP_H = 74;
     private static final int BAR_H = 5;
-    private static final int LOGO_H = 20;
+    private static final int LOGO_H = 14;
     private static final int LABEL = 0xFFB8B8B8;
     /** Height of everything that is drawn in the corner (used to lift the chat above it). */
     private static final int TOTAL_H = MAP_H + 4 + BAR_H;
@@ -162,40 +162,43 @@ public final class HudRenderer {
             day = day.substring(0, 1).toUpperCase(gameLocale(client)) + day.substring(1);
         }
 
-        int cardY = bottom - 9;
-        int cashY = cardY - 13;
-        int dayY = cashY - 17;
-        int timeY = dayY - 17;
+        // compact block: everything about 15-30% smaller than before, rows closer together
+        final float small = 0.82F;
+        int cardY = bottom - 8;
+        int cashY = cardY - 11;
+        int dayY = cashY - 13;
+        int timeY = dayY - 14;
 
-        float timeScale = 1.7F;
+        float timeScale = 1.35F;
         drawLeft(context, client, time, x, timeY, 0xFFFFFFFF, timeScale);
-        int dateX = x + Math.round(client.textRenderer.getWidth(time) * timeScale) + 6;
-        drawLeft(context, client, date, dateX, timeY + 5, LABEL, 1.0F);
-        drawLeft(context, client, day, x, dayY, 0xFFFFFFFF, 1.0F);
+        int dateX = x + Math.round(client.textRenderer.getWidth(time) * timeScale) + 5;
+        drawLeft(context, client, date, dateX, timeY + 4, LABEL, small);
+        drawLeft(context, client, day, x, dayY, 0xFFFFFFFF, small);
 
         // cash: a small banknote, card: a small bank card
-        context.fill(x, cashY, x + 10, cashY + 8, 0xFF3F8F4B);
-        context.fill(x + 1, cashY + 1, x + 9, cashY + 7, 0xFF6FD66F);
-        context.fill(x + 4, cashY + 2, x + 6, cashY + 6, 0xFF3F8F4B);
-        drawLeft(context, client, "$" + grouped(cash), x + 15, cashY, 0xFFFFFFFF, 1.0F);
+        context.fill(x, cashY + 1, x + 8, cashY + 7, 0xFF3F8F4B);
+        context.fill(x + 1, cashY + 2, x + 7, cashY + 6, 0xFF6FD66F);
+        context.fill(x + 3, cashY + 3, x + 5, cashY + 5, 0xFF3F8F4B);
+        drawLeft(context, client, "$" + grouped(cash), x + 12, cashY, 0xFFFFFFFF, small);
 
-        context.fill(x, cardY, x + 10, cardY + 8, 0xFFB8B8B8);
-        context.fill(x, cardY + 2, x + 10, cardY + 4, 0xFF3A3F45);
-        context.fill(x + 1, cardY + 6, x + 4, cardY + 7, 0xFF3A3F45);
-        drawLeft(context, client, "$" + grouped(bank), x + 15, cardY, 0xFFFFFFFF, 1.0F);
+        context.fill(x, cardY + 1, x + 8, cardY + 7, 0xFFB8B8B8);
+        context.fill(x, cardY + 2, x + 8, cardY + 4, 0xFF3A3F45);
+        context.fill(x + 1, cardY + 6, x + 3, cardY + 7, 0xFF3A3F45);
+        drawLeft(context, client, "$" + grouped(bank), x + 12, cardY, 0xFFFFFFFF, small);
     }
 
     // ------------------------------------------------------------ top right: logo, online, ammo
 
     private static void drawTopRight(DrawContext context, MinecraftClient client, ClientPlayerEntity player,
                                      ItemStack stack) {
-        int right = context.getScaledWindowWidth() - 10;
-        int y = 8;
+        int right = context.getScaledWindowWidth() - 8;
+        int y = 6;
         int logoW = LoadingScreenArt.pixelLogoWidth(LOGO_H);
         LoadingScreenArt.drawPixelLogo(context, right - logoW, y, LOGO_H);
-        y += LOGO_H + 5;
+        y += LOGO_H + 3;
 
-        // "Online: N" and the server
+        // "Online: N" and the server, in one small line
+        final float small = 0.8F;
         int online = client.getNetworkHandler() == null ? 1 : client.getNetworkHandler().getPlayerList().size();
         String server;
         if (client.getCurrentServerEntry() != null) {
@@ -203,12 +206,12 @@ public final class HudRenderer {
         } else {
             server = Text.translatable("menu.majesticraft.hud_single").getString();
         }
-        server = client.textRenderer.trimToWidth(server, 90);
-        int serverW = client.textRenderer.getWidth(server);
-        drawRight(context, client, server, right, y, LABEL, 1.0F);
+        server = client.textRenderer.trimToWidth(server, 80);
+        int serverW = Math.round(client.textRenderer.getWidth(server) * small);
+        drawRight(context, client, server, right, y, LABEL, small);
         drawRight(context, client, Text.translatable("menu.majesticraft.hud_online", online).getString(),
-                right - serverW - 8, y, 0xFFFFFFFF, 1.0F);
-        y += 14;
+                right - serverW - 6, y, 0xFFFFFFFF, small);
+        y += 11;
 
         if (stack.getItem() instanceof GunItem gun) {
             drawAmmo(context, client, player, stack, gun, right, y);

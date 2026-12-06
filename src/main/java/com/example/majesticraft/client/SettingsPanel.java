@@ -375,8 +375,15 @@ public final class SettingsPanel {
 
     // ------------------------------------------------------------ layout helpers
 
+    private boolean showCategories = true;
+
+    /** false: no category list on the left (the F2 menu shows the categories in its own sidebar). */
+    public void setShowCategories(boolean show) {
+        showCategories = show;
+    }
+
     private int leftW() {
-        return Math.max(80, w * 27 / 100);
+        return showCategories ? Math.max(80, w * 27 / 100) : 0;
     }
 
     private int catH() {
@@ -425,7 +432,7 @@ public final class SettingsPanel {
     public void render(DrawContext c, TextRenderer tr, int mx, int my) {
         int lw = leftW();
         int ch = catH();
-        for (int i = 0; i < CATEGORIES.length; i++) {
+        for (int i = 0; showCategories && i < CATEGORIES.length; i++) {
             int ry = y + i * ch;
             boolean sel = i == category;
             boolean hover = mx >= x && mx < x + lw && my >= ry && my < ry + ch;

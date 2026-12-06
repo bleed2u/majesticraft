@@ -39,6 +39,8 @@ public class MajesticraftMod implements ModInitializer {
     public static final Identifier WHISTLE_ANIM_PACKET = id("whistle_anim");
     /** Client -> server: trigger pulled (target point under the crosshair, third person flag). */
     public static final Identifier SHOOT_PACKET = id("shoot");
+    /** Client -> server: buy a shop item (item id, number of times). Paid from the cash of the player. */
+    public static final Identifier BUY_PACKET = id("buy");
     private static final int WHISTLE_COOLDOWN_TICKS = 70;
     private static final Map<UUID, Long> NEXT_SHOT = new HashMap<>();
     private static final Map<UUID, Long> LAST_WHISTLE = new HashMap<>();
@@ -114,6 +116,12 @@ public class MajesticraftMod implements ModInitializer {
                     }
                 }));
 
+        ServerPlayNetworking.registerGlobalReceiver(BUY_PACKET, (server, player, handler, buf, sender) -> {
+            String itemId = buf.readString(64);
+            int times = Math.max(1, Math.min(16, buf.readVarInt()));
+            server.execute(() -> buy(server, player, itemId, times));
+        });
+
         ServerPlayNetworking.registerGlobalReceiver(SHOOT_PACKET, (server, player, handler, buf, sender) -> {
             Vec3d target = new Vec3d(buf.readDouble(), buf.readDouble(), buf.readDouble());
             boolean thirdPerson = buf.readBoolean();
@@ -127,6 +135,33 @@ public class MajesticraftMod implements ModInitializer {
 
         ServerPlayNetworking.registerGlobalReceiver(WHISTLE_PACKET, (server, player, handler, buf, sender) ->
                 server.execute(() -> whistle(player)));
+    }
+
+    /** Shop purchase: the price list is on the server, the client only says what it wants. */
+    private static void buy(net.minecraft.server.MinecraftServer server, ServerPlayerEntity player, String itemId,
+                            int times) {
+        com.example.majesticraft.economy.ShopCatalog.Entry entry = com.example.majesticraft.economy.ShopCatalog.find(itemId);
+        if (entry == null || !player.isAlive()) {
+            return;
+        }
+        com.example.majesticraft.economy.Economy economy = com.example.majesticraft.economy.Economy.get(server);
+        long total = entry.price() * times;
+        long cash = economy.cash(player.getUuid());
+        if (cash < total) {
+            player.sendMessage(net.minecraft.text.Text.translatable("menu.majesticraft.shop_no_money"), true);
+            return;
+        }
+        net.minecraft.item.Item item = net.minecraft.registry.Registries.ITEM.get(new Identifier(itemId));
+        economy.setCash(player.getUuid(), cash - total);
+        int left = entry.count() * times;
+        while (left > 0) {
+            int part = Math.min(left, item.getMaxCount());
+            player.getInventory().offerOrDrop(new net.minecraft.item.ItemStack(item, part));
+            left -= part;
+        }
+        economy.sync(player);
+        player.sendMessage(net.minecraft.text.Text.translatable("menu.majesticraft.shop_bought",
+                new net.minecraft.item.ItemStack(item).getName(), entry.count() * times), true);
     }
 
     /** Server side of the trigger: the fire rate is enforced here, the client only sends "I am pulling it". */
