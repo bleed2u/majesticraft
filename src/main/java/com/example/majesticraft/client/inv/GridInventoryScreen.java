@@ -448,10 +448,10 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
             }
         }
         if (drag != null && drag.moved && drag.zone != Zone.ENV && inRightGrid(mx, my)) {
-            int[] spot = dropSpot(mx, my);
+            int[] spot = dropSpot(drag, mx, my);
             int[] d = ItemInfo.dims(drag.stack, drag.rot);
             int ov = InvLayout.overlapping(inv, drag.zone == Zone.GRID ? drag.ref : -1, spot[0], spot[1], d[0], d[1]);
-            boolean ok = InvLayout.fitsInBounds(spot[0], spot[1], d[0], d[1]) && (ov == -1 || canMerge(ov));
+            boolean ok = InvLayout.fitsInBounds(spot[0], spot[1], d[0], d[1]) && (ov == -1 || canMerge(drag, ov));
             MatrixStack m = ctx.getMatrices();
             m.push();
             m.translate(0, 0, 300);
@@ -475,14 +475,14 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
     }
 
     /** Top left cell of the dragged item: the item is centred on the pointer. */
-    private int[] dropSpot(double mx, double my) {
+    private int[] dropSpot(Drag drag, double mx, double my) {
         int[] d = ItemInfo.dims(drag.stack, drag.rot);
         int gx = (int) Math.round((mx - d[0] * c / 2.0 - rightX) / c);
         int gy = (int) Math.round((my - d[1] * c / 2.0 - gridY) / c) + scroll;
         return new int[]{gx, gy};
     }
 
-    private boolean canMerge(int otherSlot) {
+    private boolean canMerge(Drag drag, int otherSlot) {
         if (drag == null) {
             return false;
         }
@@ -1079,7 +1079,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
         if (live.isEmpty()) {
             return;
         }
-        int[] spot = dropSpot(mx, my);
+        int[] spot = dropSpot(d, mx, my);
         int[] dims = ItemInfo.dims(live, d.rot);
         if (!InvLayout.fitsInBounds(spot[0], spot[1], dims[0], dims[1])) {
             return;
@@ -1102,7 +1102,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
                 InvLayout.set(free, placement);
             }
             play(MajesticraftMod.UI_CONFIRM);
-        } else if (over >= 0 && canMerge(over)) {
+        } else if (over >= 0 && canMerge(d, over)) {
             click(d.ref, 0, SlotActionType.PICKUP);
             click(over, 0, SlotActionType.PICKUP);
             if (!handler.getCursorStack().isEmpty()) {
