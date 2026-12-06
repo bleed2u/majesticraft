@@ -33,10 +33,13 @@ jobs:
           chmod +x ./gradlew
           ./gradlew build --no-daemon
 
+      - name: Show build outputs
+        run: find build/libs -maxdepth 1 -type f -name '*.jar' -print
+
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: Majesticraft-${{ github.run_number }}
-          path: build/libs/!(*-sources).jar
+          path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
