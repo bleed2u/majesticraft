@@ -21,12 +21,26 @@ final class CreeperArt {
         return FACE[cy * 8 / cells].charAt(cx * 8 / cells) == 'X';
     }
 
-    /** Small white face (the "logo" of the bottom bar): a white head with the face cut out of it. */
+    private static final String[] LETTER_M = {
+            "X.....X",
+            "XX...XX",
+            "X.X.X.X",
+            "X..X..X",
+            "X.....X",
+            "X.....X",
+            "X.....X"};
+
+    /** The badge of the bottom bar: a pink square with a white pixel "M" (Majesticraft). */
     static void drawWhite(DrawContext c, int x, int y, int size) {
-        for (int gy = 0; gy < 8; gy++) {
-            for (int gx = 0; gx < 8; gx++) {
-                int color = feature(gx, gy, 8) ? 0xFF15161A : 0xFFF2F2F2;
-                c.fill(x + gx * size / 8, y + gy * size / 8, x + (gx + 1) * size / 8, y + (gy + 1) * size / 8, color);
+        c.fill(x, y, x + size, y + size, 0xFFFF2D6E);
+        int cell = Math.max(1, size / 9);
+        int ox = x + (size - cell * 7) / 2;
+        int oy = y + (size - cell * 7) / 2;
+        for (int gy = 0; gy < 7; gy++) {
+            for (int gx = 0; gx < 7; gx++) {
+                if (LETTER_M[gy].charAt(gx) == 'X') {
+                    c.fill(ox + gx * cell, oy + gy * cell, ox + (gx + 1) * cell, oy + (gy + 1) * cell, 0xFFFFFFFF);
+                }
             }
         }
     }

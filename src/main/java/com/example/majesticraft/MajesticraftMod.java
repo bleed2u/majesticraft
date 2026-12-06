@@ -68,6 +68,14 @@ public class MajesticraftMod implements ModInitializer {
     public static final SoundEvent UI_MARKER = sound("ui_marker");
     public static final SoundEvent UI_OPEN = sound("ui_open");
     public static final SoundEvent UI_CLOSE = sound("ui_close");
+    public static final SoundEvent INV_OPEN = sound("inv_open");
+    public static final SoundEvent INV_CLOSE = sound("inv_close");
+    public static final SoundEvent INV_PICKUP = sound("inv_pickup");
+    public static final SoundEvent INV_DROP = sound("inv_drop");
+    public static final SoundEvent INV_ROTATE = sound("inv_rotate");
+    public static final SoundEvent INV_MENU = sound("inv_menu");
+    public static final SoundEvent INV_USE = sound("inv_use");
+    public static final SoundEvent INV_ERROR = sound("inv_error");
 
     public static final EntityType<BulletEntity> BULLET = Registry.register(
             Registries.ENTITY_TYPE,
@@ -90,6 +98,7 @@ public class MajesticraftMod implements ModInitializer {
     @Override
     public void onInitialize() {
         com.example.majesticraft.inventory.InventoryActions.register();
+        com.example.majesticraft.economy.MoneyCommands.register();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
             entries.add(REVOLVER);
             entries.add(M4A4);

@@ -4,9 +4,7 @@ import com.example.majesticraft.MajesticraftMod;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerWarningScreen;
-import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.realms.gui.screen.RealmsMainScreen;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.util.math.MatrixStack;
@@ -14,6 +12,7 @@ import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 
 import java.util.ArrayList;
@@ -33,8 +32,13 @@ public final class MajesticTitleScreen extends Screen {
     private static final int SETTINGS = 4;
 
     private final MinecraftClient mc = MinecraftClient.getInstance();
-    private CustomImages.Image background;
-    private CustomImages.Image side;
+    /** Built into the mod: players cannot replace these pictures. */
+    private static final Identifier BACKGROUND = new Identifier("majesticraft", "textures/gui/menu/background.png");
+    private static final int BACKGROUND_W = 1672;
+    private static final int BACKGROUND_H = 941;
+    private static final Identifier SIDE = new Identifier("majesticraft", "textures/gui/menu/side.png");
+    private static final int SIDE_W = 1024;
+    private static final int SIDE_H = 1536;
     private final SettingsPanel settings;
     private int mode = HOME;
 
@@ -86,8 +90,6 @@ public final class MajesticTitleScreen extends Screen {
         navY = panelBottom + (height - panelBottom) / 2 - 4;
         settings.setBounds(left, panelTop, right - left, panelBottom - panelTop);
         linesWidth = -1;
-        background = CustomImages.get("background");
-        side = CustomImages.get("side");
     }
 
     private Text navLabel(int i) {
@@ -115,12 +117,8 @@ public final class MajesticTitleScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        if (background != null) {                                   // the player's own background.png
-            CustomImages.drawCover(context, background, 0, 0, width, height);
-            context.fill(0, 0, width, height, 0x80000000);
-        } else {
-            NightScene.draw(context, width, height);
-        }
+        drawCover(context, BACKGROUND, BACKGROUND_W, BACKGROUND_H, 0, 0, width, height);
+        context.fill(0, 0, width, height, 0x50000000);
         context.fillGradient(0, panelBottom, width, height, 0x00000000, 0xB0000000);
 
         drawHeader(context);
@@ -133,6 +131,22 @@ public final class MajesticTitleScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
     }
 
+    /** Fills the rectangle with the picture (aspect kept, the overflow is cropped). */
+    private static void drawCover(DrawContext c, Identifier id, int tw, int th, int x0, int y0, int x1, int y1) {
+        int w = x1 - x0;
+        int h = y1 - y0;
+        float panel = w / (float) h;
+        float source = tw / (float) th;
+        float rw = tw;
+        float rh = th;
+        if (source > panel) {
+            rw = th * panel;
+        } else {
+            rh = tw / panel;
+        }
+        c.drawTexture(id, x0, y0, w, h, (tw - rw) / 2.0F, (th - rh) / 2.0F, Math.round(rw), Math.round(rh), tw, th);
+    }
+
     @Override
     public void renderBackground(DrawContext context) {
         // drawn in render()
@@ -140,7 +154,7 @@ public final class MajesticTitleScreen extends Screen {
 
     private void drawHeader(DrawContext context) {
         if (mode != SETTINGS) {
-            LoadingScreenArt.drawLogo(context, left, headerY - 2, 26, 1.0F);
+            LoadingScreenArt.drawPixelLogo(context, left, headerY - 2, 28);
             return;
         }
         MatrixStack m = context.getMatrices();
@@ -161,7 +175,7 @@ public final class MajesticTitleScreen extends Screen {
             int color = i == active ? 0xFFFFFFFF : hover ? 0xFFE0E0E0 : 0xFF9A9A9A;
             context.drawTextWithShadow(textRenderer, navLabel(i), navX0[i], navY, color);
             if (i == active) {
-                context.fill(navX0[i], navY + 11, navX1[i], navY + 13, 0xFF8BC34A);
+                context.fill(navX0[i], navY + 11, navX1[i], navY + 13, 0xFFFF2D6E);
             }
         }
     }
@@ -170,14 +184,8 @@ public final class MajesticTitleScreen extends Screen {
         int split = right - (right - left) / 3;
         context.fill(left, panelTop, split, panelBottom, 0xE6000000);
 
-        // right part: the player's side.png, or a big creeper face by default
-        if (side != null) {
-            CustomImages.drawCover(context, side, split, panelTop, right, panelBottom);
-        } else {
-            context.fillGradient(split, panelTop, right, panelBottom, 0xFF2F5A36, 0xFF12241A);
-            int size = Math.max(32, Math.min(right - split - 30, panelBottom - panelTop - 30));
-            CreeperArt.drawGreen(context, (split + right) / 2 - size / 2, (panelTop + panelBottom) / 2 - size / 2, size);
-        }
+        // right part: the built-in side picture
+        drawCover(context, SIDE, SIDE_W, SIDE_H, split, panelTop, right, panelBottom);
 
         int x = left + 16;
         int maxW = split - x - 16;
@@ -269,9 +277,10 @@ public final class MajesticTitleScreen extends Screen {
         play(MajesticraftMod.UI_TAB);
         switch (i) {
             case 0 -> mode = HOME;
-            case 1 -> mc.setScreen(new SelectWorldScreen(this));
+            case 1 -> mc.setScreen(new MajesticWorldsScreen(this));
+            // the vanilla warning opens the vanilla server list; MinecraftClientMixin swaps that one for ours
             case 2 -> mc.setScreen(mc.options.skipMultiplayerWarning
-                    ? new MultiplayerScreen(this) : new MultiplayerWarningScreen(this));
+                    ? new MajesticServersScreen(this) : new MultiplayerWarningScreen(this));
             case 3 -> mc.setScreen(new RealmsMainScreen(this));
             case 4 -> mode = SETTINGS;
             default -> mc.scheduleStop();

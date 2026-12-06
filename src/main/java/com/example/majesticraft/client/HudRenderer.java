@@ -50,8 +50,9 @@ public final class HudRenderer {
             return;
         }
         ItemStack stack = player.getMainHandStack();
+        drawMoney(context, client);
         if (stack.getItem() instanceof GunItem gun) {
-            drawAmmo(context, client, stack, gun);
+            drawAmmo(context, client, player, stack, gun);
         }
         drawCrosshair(context, client, player, stack);
         if (client.currentScreen instanceof ChatScreen) {
@@ -116,11 +117,37 @@ public final class HudRenderer {
         return 0xFF000000 | (r << 16) | (g << 8) | bl;
     }
 
-    private static void drawAmmo(DrawContext context, MinecraftClient client, ItemStack stack, GunItem gun) {
-        String text = GunItem.isReloading(stack) ? "..." : gun.getAmmo(stack) + " / " + gun.getMagazine();
-        int x = context.getScaledWindowWidth() / 2 + 100;
-        int y = context.getScaledWindowHeight() - 16;
-        context.drawTextWithShadow(client.textRenderer, text, x, y, 0xFFFFFF);
+    /** Cash and bank account, filled by the server (see Economy). */
+    public static long bank = 0;
+    public static long cash = 0;
+
+    /** Top right corner: cash (green), the bank account (lighter) and, with a gun, the ammo. */
+    private static void drawMoney(DrawContext context, MinecraftClient client) {
+        int right = context.getScaledWindowWidth() - 8;
+        drawRight(context, client, "$" + cash, right, 8, 0xFF6FD66F, 1.5F);
+        drawRight(context, client, "$" + bank, right, 8 + 14, 0xFFB8F0B8, 1.5F);
+    }
+
+    private static void drawAmmo(DrawContext context, MinecraftClient client, ClientPlayerEntity player,
+                                 ItemStack stack, GunItem gun) {
+        int right = context.getScaledWindowWidth() - 8;
+        int reserve = player.getAbilities().creativeMode ? 999 : player.getInventory().count(gun.getAmmoItem());
+        String mag = GunItem.isReloading(stack) ? "..." : String.valueOf(gun.getAmmo(stack));
+        int magW = client.textRenderer.getWidth(mag);
+        drawRight(context, client, mag, right, 8 + 28 + 3, 0xFFFFD54F, 1.0F);
+        drawRight(context, client, String.valueOf(reserve), right - magW - 4, 8 + 28, 0xFFFFFFFF, 1.5F);
+    }
+
+    /** Text with a shadow whose right edge is at {@code right}, optionally enlarged. */
+    private static void drawRight(DrawContext context, MinecraftClient client, String text, int right, int y,
+                                  int color, float scale) {
+        int w = client.textRenderer.getWidth(text);
+        net.minecraft.client.util.math.MatrixStack m = context.getMatrices();
+        m.push();
+        m.translate(right - w * scale, y, 0);
+        m.scale(scale, scale, 1.0F);
+        context.drawTextWithShadow(client.textRenderer, text, 0, 0, color);
+        m.pop();
     }
 
     /** Gun and revolver, in first and in third person: a plain dot (vanilla hides its crosshair in 3rd person). */

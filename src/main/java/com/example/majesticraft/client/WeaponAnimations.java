@@ -166,6 +166,7 @@ public final class WeaponAnimations {
         state.shotAt = player.age;
         state.shotStrength = gun.isAutomatic() ? 0.55F : 1.0F;
         if (player == MinecraftClient.getInstance().player) {
+            ScreenShake.add(gun.isAutomatic() ? 0.22F : 0.8F);
             pendingPitch += gun.getRecoil();
             pendingYaw += (player.getRandom().nextFloat() - 0.5F) * gun.getRecoil() * 0.7F;
         }

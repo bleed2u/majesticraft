@@ -58,5 +58,9 @@ public abstract class CameraMixin {
             this.setPos(pos.x + d[0], pos.y + d[1], pos.z + d[2]);
             this.setRotation(yaw + (float) d[3], pitch + (float) d[4]);
         }
+        float[] shake = com.example.majesticraft.client.ScreenShake.offsets();
+        if (shake != null) {
+            this.setRotation(self.getYaw() + shake[0], self.getPitch() + shake[1]);
+        }
     }
 }

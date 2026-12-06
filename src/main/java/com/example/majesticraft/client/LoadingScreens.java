@@ -2,9 +2,11 @@ package com.example.majesticraft.client;
 
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.gui.screen.DownloadingTerrainScreen;
+import net.minecraft.client.gui.screen.LevelLoadingScreen;
 import net.minecraft.client.gui.screen.MessageScreen;
 import net.minecraft.client.gui.screen.ProgressScreen;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
 import net.minecraft.text.Text;
 
 /** Draws the mod's loading look over vanilla loading, saving and connecting screens. */
@@ -21,20 +23,18 @@ public final class LoadingScreens {
         });
     }
 
-    private static boolean isNamedScreen(Screen screen, String name) {
-        return screen.getClass().getSimpleName().equals(name);
-    }
-
     private static boolean isLoadingScreen(Screen screen) {
         return screen instanceof DownloadingTerrainScreen
                 || screen instanceof MessageScreen
                 || screen instanceof ProgressScreen
-                || isNamedScreen(screen, "LevelLoadingScreen")
-                || isNamedScreen(screen, "ConnectScreen");
+                // real class checks: the class name is scrambled in the real game, so a name comparison never matched
+                // and the vanilla chunk square of LevelLoadingScreen stayed visible
+                || screen instanceof LevelLoadingScreen
+                || screen instanceof ConnectScreen;
     }
 
     private static Text label(Screen screen) {
-        if (isNamedScreen(screen, "ConnectScreen")) {
+        if (screen instanceof ConnectScreen) {
             return Text.translatable("menu.majesticraft.connecting");
         }
         if (screen instanceof MessageScreen && !screen.getTitle().getString().isBlank()) {
@@ -47,7 +47,7 @@ public final class LoadingScreens {
     }
 
     private static Text hint(Screen screen) {
-        return isNamedScreen(screen, "ConnectScreen")
+        return screen instanceof ConnectScreen
                 ? Text.translatable("menu.majesticraft.esc_cancel") : null;
     }
 }

@@ -128,6 +128,21 @@ public final class LoadingScreenArt {
         return width;
     }
 
+    /** The pixel-font logo for the menus, about {@code height} GUI pixels tall; returns its width. */
+    public static int drawPixelLogo(DrawContext c, int x, int y, int height) {
+        Art art = pixelLogoArt();
+        if (art == null) {
+            return 0;
+        }
+        int k = Math.max(1, Math.round(height / (float) art.height));
+        try {
+            blitPixels(c, art, x, y, k, 1.0F);
+        } catch (RuntimeException e) {
+            pixelLogo = null;
+        }
+        return art.width * k;
+    }
+
     // ------------------------------------------------------------ start-up screen
 
     public static void draw(DrawContext c, float progress, float fade) {
@@ -143,7 +158,7 @@ public final class LoadingScreenArt {
         Art lg = pixelLogoArt();
         Art ds = disclaimer;
         int cx = w / 2;
-        int logoK = lg == null ? 1 : pixelScale(lg, Math.min(w * 0.45F, 330.0F), 2, 8);
+        int logoK = lg == null ? 1 : pixelScale(lg, Math.min(w * 0.28F, 200.0F), 2, 4);
         int logoH = lg == null ? 0 : lg.height * logoK;
         int discK = ds == null ? 1 : pixelScale(ds, w * 0.85F, 1, 3);
         int discH = ds == null ? 0 : ds.height * discK;
@@ -181,7 +196,7 @@ public final class LoadingScreenArt {
         c.fill(0, 0, w, h, 0xFF000000 | BACKGROUND);
         int cx = w / 2;
         Art lg = pixelLogoArt();
-        int logoK = lg == null ? 1 : pixelScale(lg, Math.min(w * 0.45F, 330.0F), 2, 8);
+        int logoK = lg == null ? 1 : pixelScale(lg, Math.min(w * 0.28F, 200.0F), 2, 4);
         int logoH = lg == null ? 0 : lg.height * logoK;
         int y = h / 2 - (logoH + 14 + 11 + 14 + 4) / 2;
         if (lg != null) {

@@ -70,5 +70,45 @@
   "sounds": [
    "majesticraft:gun_draw"
   ]
+ },
+ "inv_open": {
+  "sounds": [
+   "majesticraft:inv_open"
+  ]
+ },
+ "inv_close": {
+  "sounds": [
+   "majesticraft:inv_close"
+  ]
+ },
+ "inv_pickup": {
+  "sounds": [
+   "majesticraft:inv_pickup"
+  ]
+ },
+ "inv_drop": {
+  "sounds": [
+   "majesticraft:inv_drop"
+  ]
+ },
+ "inv_rotate": {
+  "sounds": [
+   "majesticraft:inv_rotate"
+  ]
+ },
+ "inv_menu": {
+  "sounds": [
+   "majesticraft:inv_menu"
+  ]
+ },
+ "inv_use": {
+  "sounds": [
+   "majesticraft:inv_use"
+  ]
+ },
+ "inv_error": {
+  "sounds": [
+   "majesticraft:inv_error"
+  ]
  }
 }

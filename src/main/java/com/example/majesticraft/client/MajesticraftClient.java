@@ -48,6 +48,17 @@ public class MajesticraftClient implements ClientModInitializer {
         shoulderKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.majesticraft.shoulder",
                 InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_X, "category.majesticraft"));
 
+        ClientPlayNetworking.registerGlobalReceiver(com.example.majesticraft.economy.Economy.SYNC_PACKET,
+                (client, handler, buf, responseSender) -> {
+                    long cash = buf.readLong();
+                    long bank = buf.readLong();
+                    client.execute(() -> {
+                        HudRenderer.cash = cash;
+                        HudRenderer.bank = bank;
+                        PauseMenuScreen.money = (int) Math.min(Integer.MAX_VALUE, cash);
+                    });
+                });
+
         GunItem.clientShotListener = WeaponAnimations::onShot;
 
         // Left click shoots: with a gun in the hand the vanilla attack / block breaking is cancelled.

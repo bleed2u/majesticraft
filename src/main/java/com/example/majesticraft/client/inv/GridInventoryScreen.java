@@ -176,7 +176,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
         eGap = Math.max(2, c / 10);
         if (!opened) {
             opened = true;
-            play(MajesticraftMod.UI_OPEN);
+            play(MajesticraftMod.INV_OPEN);
         }
     }
 
@@ -184,7 +184,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
     public void removed() {
         super.removed();
         InvLayout.saveIfDirty();
-        play(MajesticraftMod.UI_CLOSE);
+        play(MajesticraftMod.INV_CLOSE);
     }
 
     @Override
@@ -483,7 +483,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
     }
 
     private boolean canMerge(Drag drag, int otherSlot) {
-        if (drag == null) {
+        if (drag == null || otherSlot < 0) {
             return false;
         }
         ItemStack other = inv.getStack(otherSlot);
@@ -858,7 +858,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
         int x = (int) Math.min(mx + 4, width - w - 4);
         int y = (int) Math.min(my + 4, height - h - 4);
         menu = new Menu(x, y, w, rowH, entries);
-        play(MajesticraftMod.UI_TAB);
+        play(MajesticraftMod.INV_MENU);
     }
 
     // ------------------------------------------------------------ actions (vanilla slot clicks and two packets)
@@ -871,6 +871,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
 
     private void tell(String key) {
         me.sendMessage(Text.translatable(key), true);
+        play(MajesticraftMod.INV_ERROR);
     }
 
     /** If a click sequence went wrong and something is left on the cursor, put it in a free slot. */
@@ -983,7 +984,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
             MenuEntry entry = menuEntryAt(mx, my);
             menu = null;
             if (entry != null && button == 0) {
-                play(MajesticraftMod.UI_CONFIRM);
+                play(MajesticraftMod.INV_USE);
                 entry.action().run();
             }
             return true;
@@ -1022,7 +1023,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
         if (drag != null && !drag.moved && Math.hypot(mx - drag.startX, my - drag.startY) > 3.0) {
             drag.moved = true;
-            play(MajesticraftMod.UI_MARKER);
+            play(MajesticraftMod.INV_PICKUP);
         }
         return true;
     }
@@ -1056,7 +1057,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
                 pickup(d.ref);
             } else if (!(slot.zone() == d.zone && slot.ref() == d.ref)) {
                 if (swapInto(d.ref, slot.ref())) {
-                    play(MajesticraftMod.UI_CONFIRM);
+                    play(MajesticraftMod.INV_DROP);
                 }
             }
             return;
@@ -1101,7 +1102,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
                 fixCursor();
                 InvLayout.set(free, placement);
             }
-            play(MajesticraftMod.UI_CONFIRM);
+            play(MajesticraftMod.INV_DROP);
         } else if (over >= 0 && canMerge(d, over)) {
             click(d.ref, 0, SlotActionType.PICKUP);
             click(over, 0, SlotActionType.PICKUP);
@@ -1109,7 +1110,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
                 click(d.ref, 0, SlotActionType.PICKUP);
             }
             fixCursor();
-            play(MajesticraftMod.UI_CONFIRM);
+            play(MajesticraftMod.INV_DROP);
         }
     }
 
@@ -1122,7 +1123,7 @@ public final class GridInventoryScreen extends HandledScreen<PlayerScreenHandler
                 spaceDown = true;
                 if (drag != null) {
                     drag.rot = !drag.rot;                // turn the item that is being held
-                    play(MajesticraftMod.UI_TAB);
+                    play(MajesticraftMod.INV_ROTATE);
                 }
             }
             return true;

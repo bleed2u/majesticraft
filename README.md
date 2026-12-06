@@ -1,189 +1,256 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/bleed2u/majesticraft/main/majesticraft-banner.png" alt="Majesticraft" width="100%">
+  <img src="https://raw.githubusercontent.com/bleed2u/majesticraft/main/majesticraft-banner.png" alt="Majesticraft — Minecraft mod banner" width="100%">
 </div>
+
 
 <div align="center">
 
-**Majesticraft** — a GTA-inspired gameplay overhaul for Minecraft Java Edition.
-
-Bring a new third-person experience to Minecraft with shooter-style camera controls, custom movement, firearms, a minimap, navigation and a redesigned interface.
+**Majesticraft** — мод для Minecraft Java Edition, объединяющий атмосферу криминального экшена, оружие, анимированных персонажей и дополнительные игровые механики.
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-2ea043?style=for-the-badge&logo=minecraft&logoColor=white)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-dbd0a4?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.2--beta-orange?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-17%2B-ed8b00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)
-
-[**Download**](https://github.com/bleed2u/majesticraft/releases) · [**Report a bug**](https://github.com/bleed2u/majesticraft/issues) · [**Source code**](https://github.com/bleed2u/majesticraft)
 
 </div>
 
----
-
-## Overview
-
-Majesticraft transforms the familiar Minecraft experience into a more action-oriented sandbox inspired by GTA V. The project focuses on third-person gameplay, responsive movement, weapon handling, navigation and a custom game interface.
-
-The mod is actively developed. Features and controls may change between builds.
-
-## Features
-
-### Third-person camera
-- The world opens in third-person view by default.
-- Over-the-shoulder camera with shoulder switching.
-- Camera behaviour designed around aiming and firearm gameplay.
-- Aim zoom support.
-
-### Movement and animations
-- Custom locomotion and player movement animations.
-- Improved character posing while aiming.
-- Support for Player Animator.
-- Optional Bendy-lib integration for additional limb bending.
-
-### Weapons and combat
-- **Revolver MK2** — six-round magazine and single-shot firing.
-- **Carbine Rifle** — 30-round magazine and automatic fire.
-- Custom weapon models and first-person rendering.
-- Reloading, ammunition management, recoil and bullet spread.
-- Projectile-based shooting with hit detection and damage.
-- Weapon sounds, reload sounds, muzzle smoke and bullet effects.
-- Custom weapon HUD and configurable crosshair.
-
-### World navigation
-- GTA-style rotating minimap.
-- Explored-area map available through the pause menu.
-- Map markers and route guidance.
-- Terrain-aware route calculation using explored map data.
-
-### Inventory and interface
-- Custom grid-based inventory.
-- Three quick-access slots instead of the standard nine-slot hotbar.
-- Redesigned main menu and pause menu.
-- Custom loading screens and interface sounds.
-- Dedicated settings panel with control and crosshair options.
-- Latest GitHub release notes displayed in the main menu when available.
-
-### Whistle
-- Press `V` to whistle.
-- Other nearby players can hear the sound and see the animation.
-- Cooldown prevents repeated use.
+Majesticraft добавляет в Minecraft новые виды оружия, боеприпасы, механику стрельбы, перезарядку, визуальные эффекты и дополнительные действия игрока. Проект ориентирован на более живой и динамичный игровой процесс.
 
 ---
 
-## Controls
+## ✨ Возможности
 
-| Key / Input | Action |
+### 🔫 Оружие
+
+В моде есть несколько видов оружия с индивидуальными характеристиками, моделями, анимациями и звуковыми эффектами.
+
+| Оружие | Урон | Вместимость магазина | Тип стрельбы |
+|---|---:|---:|---|
+| Револьвер | 9 | 6 патронов | Одиночная |
+| M4A4 | 4 | 30 патронов | Автоматическая |
+
+**Особенности:**
+- Анимации доставания, убирания, стрельбы и перезарядки.
+- Двуручное удержание револьвера.
+- Покачивание оружия при ходьбе и опускание во время бега.
+- Трассеры пуль, вылетающие из дула.
+- Отдельные звуки стрельбы, перезарядки и пустого магазина.
+- Собственная система боеприпасов и отображение патронов на экране.
+- Отрисовка оружия от первого лица.
+
+### 🎭 Свист
+
+- Клавиша `V` запускает свист.
+- Есть анимация движения руки к губам.
+- Способность работает даже с предметом в руке.
+- Свист слышат находящиеся поблизости игроки, а анимацию видят другие игроки.
+- Перезарядка способности — 2,5 секунды.
+
+### 🎮 Анимации и визуальные эффекты
+
+Реализованы:
+- Анимации оружия от первого и третьего лица.
+- Отдельные анимации рук игрока.
+- Дым при стрельбе и частицы при попадании пули в блок.
+- Отдельные звуковые эффекты для игровых действий.
+- Небольшая белая точка вместо стандартного прицела при использовании огнестрельного оружия.
+
+---
+
+## 🎮 Управление
+
+| Клавиша | Действие |
 |---|---|
-| Left Mouse Button | Fire weapon |
-| `R` | Reload |
-| `V` | Whistle |
-| `X` | Switch camera shoulder |
-| `I` | Open inventory |
-| `1` – `3` | Select quick slot |
-| Mouse wheel | Switch quick slots |
-
-You can review and change available bindings in Minecraft's Controls menu. Some actions may depend on the current game state or equipped item.
+| ПКМ | Выстрел |
+| Удержание ПКМ | Автоматическая стрельба из M4A4 |
+| `R` | Перезарядка оружия |
+| `V` | Свист |
+| `I` | Инвентарь (вместо `E`) |
+| `1` / `2` / `3` | Быстрые слоты |
 
 ---
 
-## Requirements
+## 🔋 Боеприпасы
 
-| Component | Version |
+В Majesticraft предусмотрены два типа патронов:
+
+- **Revolver Ammo** — для револьвера.
+- **Rifle Ammo** — для M4A4.
+
+В режиме выживания для перезарядки нужны соответствующие патроны в инвентаре. В творческом режиме оружие перезаряжается без расходования боеприпасов.
+
+### Характеристики оружия
+
+| Параметр | Револьвер | M4A4 |
+|---|---:|---:|
+| Урон | 9 | 4 |
+| Магазин | 6 | 30 |
+| Интервал между выстрелами | 10 тиков | 2 тика |
+| Время перезарядки | 34 тика | 38 тиков |
+| Скорость пули | 3.5 | 3.6 |
+
+---
+
+## 🛠️ Рецепты крафта
+
+Все предметы можно найти во вкладке «Боевые предметы» творческого инвентаря.
+
+### Револьвер
+
+```text
+Ж Ж Ж
+- Р Ж
+- Д -
+```
+
+- Ж — железный слиток
+- Р — редстоун
+- Д — дубовые доски
+
+### M4A4
+
+```text
+Ж Ж Ж
+Б Р Ж
+- Ж Ж
+```
+
+- Ж — железный слиток
+- Б — железный блок
+- Р — редстоун
+
+### Патроны для револьвера (12 шт.)
+
+```text
+С
+П
+М
+```
+
+- С — железный самородок
+- П — порох
+- М — медный слиток
+
+### Патроны для M4A4 (24 шт.)
+
+```text
+М
+П
+М
+```
+
+- М — медный слиток
+- П — порох
+
+---
+
+## 📦 Установка
+
+**Требования:**
+- Minecraft Java Edition 1.20.1.
+- Fabric Loader 0.15.0 или новее.
+- Fabric API.
+- Player Animation Library (PlayerAnimator) для Fabric 1.20.1.
+- Java 17 или новее.
+
+**Инструкция:**
+1. Установите Fabric Loader для Minecraft 1.20.1.
+2. Скачайте Fabric API и Player Animation Library.
+3. Скачайте **Majesticraft** из раздела [Releases](https://github.com/bleed2u/majesticraft/releases).
+4. Поместите JAR-файлы Majesticraft, Fabric API и Player Animation Library в папку `.minecraft/mods`.
+5. Запустите Minecraft с профилем Fabric 1.20.1.
+
+---
+
+## 🧰 Техническая информация
+
+| Параметр | Значение |
 |---|---|
+| Название проекта | Majesticraft |
+| Версия проекта в Gradle | 1.0.0 |
 | Minecraft | Java Edition 1.20.1 |
-| Mod loader | Fabric |
-| Fabric Loader | 0.15.0 or newer |
-| Fabric API | Required |
-| Java | 17 or newer |
-| Player Animator | Required |
+| Mod Loader | Fabric |
+| Язык программирования | Java |
+| Минимальная Java | 17 |
+| Библиотека анимаций | Player Animation Library |
+| Mod ID | `majesticraft` |
 
-**Optional:** Bendy-lib can be used for additional limb-bending animation support.
+**Используемые технологии:** Fabric API, Fabric Loom, Player Animation Library и Minecraft Yarn Mappings.
 
-## Installation
-
-1. Install **Minecraft Java Edition 1.20.1**.
-2. Install **Fabric Loader 0.15.0 or newer**.
-3. Download and install **Fabric API**.
-4. Install **Player Animator** for Fabric 1.20.1.
-5. Download the latest Majesticraft JAR from [GitHub Releases](https://github.com/bleed2u/majesticraft/releases).
-6. Put the downloaded JAR files into your `.minecraft/mods` folder.
-7. Launch the game using your Fabric 1.20.1 profile.
+> Mod ID — `majesticraft` (раньше был `hoodedstranger`; предметы и конфиги старого ID не переносятся автоматически).
 
 ---
 
-## Building from source
+## 📝 История изменений
 
-### Requirements
-- JDK 17 or newer.
-- Git.
+### Инвентарь
+- Сеточный инвентарь на `I`: предметы занимают клетки (оружие 4×2 и 2×1, броня и инструменты 2×2), «Окружение» слева, экипировка и быстрые слоты по центру.
+- ЛКМ зажать — перетаскивание, `Пробел` при перетаскивании — поворот, ПКМ — меню (использовать / разделить / выбросить), при наведении — подсказка с весом.
+- Хотбар Minecraft убран; быстрые слоты — первые три слота хотбара (клавиши 1–3).
 
-Clone the repository:
+### 1.1.0 — Cleanup
+- Из мода удалены NPC «Незнакомец в капюшоне» и нож.
+- Проект переименован: Mod ID, пакеты и классы теперь `majesticraft`.
+- Убрана зависимость GeckoLib.
 
-```bash
-git clone https://github.com/bleed2u/majesticraft.git
-cd majesticraft
-```
+### 1.0.2-beta — First Person & Whistle Update
+- Добавлена способность свистеть на клавишу `V`.
+- Добавлены анимация руки и звук свиста.
+- Другие игроки видят анимацию и слышат свист.
+- Добавлена отрисовка оружия от первого лица.
+- Обновлён HUD при использовании огнестрельного оружия.
+- Изменены шансы выпадения оружия с NPC.
 
-Build the mod:
+### 1.0.1-beta — Weapons Update
+- Добавлены револьвер, M4A4 и нож.
+- Добавлены боеприпасы, магазины и перезарядка.
+- Добавлены система пуль, урон и звуки оружия.
+- Добавлены анимации оружия.
+- Добавлены рецепты крафта и дроп с NPC.
 
-**Windows**
+### 1.0.0-beta — Initial Release
+- Добавлен NPC Majesticraft.
+- Добавлены собственная модель, текстуры и анимации.
+- Реализовано нейтральное поведение и реакция на атаку.
+- Добавлены ближний бой ножом и преследование цели.
+
+---
+
+## 🔨 Сборка проекта
+
+Для самостоятельной сборки потребуется JDK 17 или новее.
+
+**Windows:**
 ```bat
-gradlew.bat build
+build.bat
 ```
 
-**Linux / macOS**
+**Linux / macOS:**
 ```bash
-chmod +x ./gradlew
+chmod +x gradlew
 ./gradlew build
 ```
 
-The compiled JAR will be generated in:
+После успешной сборки JAR-файл появится в папке:
 
-```
+```text
 build/libs/
 ```
 
-### GitHub Actions
-
-The repository includes a GitHub Actions workflow that builds the mod automatically when changes are pushed to the main branch. You can also start a build manually from the **Actions** tab.
-
-After a successful run, download the compiled JAR from the workflow's **Artifacts** section.
+Автоматическая сборка также предусмотрена через GitHub Actions.
 
 ---
 
-## Project information
+## 📄 Лицензия
 
-| Property | Value |
-|---|---|
-| Project | Majesticraft |
-| Minecraft | 1.20.1 |
-| Loader | Fabric |
-| Language | Java |
-| Java target | 17 |
-| Mod ID | `majesticraft` |
-| License | All Rights Reserved |
+**All Rights Reserved.**
 
-### Main technologies
-- Minecraft Fabric API
-- Fabric Loom
-- Yarn mappings
-- Player Animator
-- Bendy-lib integration (optional)
-
----
-
-## Disclaimer
-
-Majesticraft is an independent fan-made project and is not affiliated with, endorsed by, or associated with Mojang Studios or Microsoft. Minecraft and all related trademarks are the property of their respective owners.
-
-## License
-
-**All Rights Reserved.** You may not redistribute, modify, or use this project's code or assets without permission from the author.
+Majesticraft разработан для Minecraft Java Edition с использованием Fabric. Minecraft является товарным знаком Microsoft/Mojang. Проект не связан с Microsoft или Mojang и не поддерживается ими.
 
 ---
 
 <div align="center">
 
-**MAJESTICRAFT**  
-*Made for Minecraft Java Edition*
+**MAJESTICRAFT** · Made for Minecraft Java Edition
 
 </div>
