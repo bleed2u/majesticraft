@@ -237,7 +237,7 @@ public final class MajesticWorldsScreen extends MajesticListScreen {
         }
         try {
             LevelStorage.Session session = mc.getLevelStorage().createSession(e.summary.getName());
-            mc.setScreen(EditWorldScreen.create(mc, session, edited -> {
+            mc.setScreen(new EditWorldScreen(edited -> {
                 try {
                     session.close();
                 } catch (Exception ignored) {
@@ -247,7 +247,7 @@ public final class MajesticWorldsScreen extends MajesticListScreen {
                     load();
                 }
                 mc.setScreen(this);
-            }));
+            }, session));
         } catch (Exception ex) {
             load();
         }
