@@ -27,10 +27,6 @@ import java.util.UUID;
  *   <li>sharp turns at speed cost speed (the turning itself is done by {@link CameraController});</li>
  *   <li>aiming with a gun: a slow walk in every direction (strafing left / right included), a little faster while the
  *       sprint key (Shift) is held, no sprint and no jog;</li>
- *   <li>the <b>slide</b> of GTA RP gunfights: with a gun, Shift held, A / D (also W+A / W+D) pressed and the mouse
- *       swung the other way, the character keeps running at sprint speed sideways while facing the camera; the
- *       direction turns only gradually and every change of side gives a short burst, so the weaving looks like
- *       the slides and "taps" from the videos.</li>
  * </ul>
  * The speed is kept in "walk units" (1.0 = vanilla walking, 1.3 = vanilla sprinting). The game itself only knows
  * input values up to 1.0 and the sprint flag (x1.3), so {@link #apply} turns the wanted speed into those two.
@@ -63,21 +59,6 @@ public final class GtaMovement {
     /** Slowing down when the aim starts (sprinting into the aim must not take a second to settle). */
     private static final float AIM_BRAKE = 0.12F;
 
-    // ---- slide (the technique from the GTA RP guides)
-    /** Pace of the slide in walk units: sprint speed, although the gun is up. */
-    private static final float SLIDE_SPEED = 1.40F;
-    /** Extra burst when the strafe side changes (A <-> D), fading by this factor per tick: the visible "tap". */
-    private static final float SLIDE_SURGE = 0.45F;
-    private static final float SLIDE_SURGE_FADE = 0.62F;
-    private static final float SLIDE_ACCEL = 0.14F;
-    private static final float SLIDE_BRAKE = 0.20F;
-    /** How far the direction of the slide may turn per tick, degrees: sideways runs bend, they do not jerk. */
-    private static final float SLIDE_TURN = 24.0F;
-    /** The camera must turn at least this much per tick, against the strafe direction, to count as a swing. */
-    private static final float SLIDE_SWING = 3.0F;
-    /** The slide holds this many ticks after the last swing, so short pauses of the mouse do not end it. */
-    private static final int SLIDE_GRACE = 10;
-
     /** Change of the speed per tick: speeding up, easing off to a slower gait, stopping. (1.3 = 20 ticks at 0.065.) */
     private static final float ACCEL = 0.065F;
     private static final float EASE_DOWN = 0.050F;
@@ -97,27 +78,11 @@ public final class GtaMovement {
     private static Mode mode = Mode.WALK;
     private static boolean aimFast;
 
-    private static boolean sliding;
-    private static boolean haveDir;
-    private static boolean haveYaw;
-    private static int slideGrace;
-    private static int lastSide;               // +1 = A (left), -1 = D (right)
-    private static float lastCamYaw;
-    private static float slideV;               // walk units
-    private static float surge;
-    private static double slideX;              // unit vector of the slide in the world
-    private static double slideZ;
-
     private GtaMovement() {
     }
 
     public static Mode mode() {
         return mode;
-    }
-
-    /** True while the character slides. */
-    public static boolean sliding() {
-        return sliding;
     }
 
     /** Current speed in walk units. */
@@ -179,12 +144,6 @@ public final class GtaMovement {
         idle = 0;
         mode = Mode.WALK;
         aimFast = false;
-        sliding = false;
-        haveDir = false;
-        haveYaw = false;
-        slideGrace = 0;
-        lastSide = 0;
-        surge = 0.0F;
     }
 
     /** True where this movement system is used: on foot (not flying, swimming, climbing, riding, gliding). */
@@ -269,9 +228,6 @@ public final class GtaMovement {
                              boolean armed) {
         boolean moving = keys > 0.0F;
         updateMode(client, player, moving, aiming, gunAim);
-        if (updateSlide(client, player, input, rawF, rawS, armed)) {
-            return;                                                 // the slide has taken over this tick
-        }
         float base = gunAim ? (aimFast ? AIM_FAST : AIM_WALK) : modeSpeed();
         if (gunAim && dirF < -0.3F) {
             base *= AIM_BACK;
@@ -310,109 +266,6 @@ public final class GtaMovement {
         } else if (player.isSprinting()) {
             player.setSprinting(false);
         }
-    }
-
-    // ------------------------------------------------------------ slide
-
-    /** The local (forward, left) parts of a world direction, relative to the character's yaw. */
-    private static float localForward(double x, double z, double yawRad) {
-        return (float) (-x * Math.sin(yawRad) + z * Math.cos(yawRad));
-    }
-
-    private static float localSide(double x, double z, double yawRad) {
-        return (float) (x * Math.cos(yawRad) + z * Math.sin(yawRad));
-    }
-
-    /**
-     * The slide technique: Shift held, a gun in the hand, A or D pressed (W may join), and the mouse swung against
-     * the strafe direction. From then on the character runs sideways at sprint speed while it faces the camera. The
-     * direction of the run bends gradually towards the keys, and every change of side (A <-> D) gives a short burst,
-     * which together make the weaving of the videos. It ends a moment after the last swing, or when Shift, the keys or
-     * the gun are gone; the speed then runs out like any other movement.
-     *
-     * @return true while the slide has set the input of this tick
-     */
-    private static boolean updateSlide(MinecraftClient client, ClientPlayerEntity player, Input input, float rawF,
-                                       float rawS, boolean armed) {
-        float camYaw = CameraController.freeLookActive() ? CameraController.camYaw() : player.getYaw();
-        float swing = haveYaw ? MathHelper.wrapDegrees(camYaw - lastCamYaw) : 0.0F;
-        lastCamYaw = camYaw;
-        haveYaw = true;
-
-        int side = rawS > 0.3F ? 1 : rawS < -0.3F ? -1 : 0;
-        boolean keys = side != 0 || Math.abs(rawF) > 0.3F;
-        boolean can = armed && client.options.sprintKey.isPressed() && player.isOnGround() && !player.isSneaking()
-                && !player.isUsingItem();
-        // turning the camera right (positive) while strafing left (+1), or the other way round: "against" it
-        boolean swung = side != 0 && swing * side >= SLIDE_SWING;
-        if (can && swung) {
-            slideGrace = SLIDE_GRACE;
-        } else if (slideGrace > 0) {
-            slideGrace--;
-        }
-        if (!(can && keys && slideGrace > 0)) {
-            sliding = false;
-            haveDir = false;
-            surge = 0.0F;
-            if (side != 0) {
-                lastSide = side;
-            }
-            return false;
-        }
-
-        double camRad = Math.toRadians(camYaw);
-        double tx = rawS * Math.cos(camRad) - rawF * Math.sin(camRad);
-        double tz = rawF * Math.cos(camRad) + rawS * Math.sin(camRad);
-        double len = Math.sqrt(tx * tx + tz * tz);
-        if (len < 1.0E-4) {
-            return false;
-        }
-        tx /= len;
-        tz /= len;
-        double pyaw = Math.toRadians(player.getYaw());
-        if (!haveDir) {                                              // start from the way the character already moves
-            if (speed() >= 0.1F) {
-                slideX = curS * Math.cos(pyaw) - curF * Math.sin(pyaw);
-                slideZ = curF * Math.cos(pyaw) + curS * Math.sin(pyaw);
-                double l = Math.sqrt(slideX * slideX + slideZ * slideZ);
-                slideX /= l;
-                slideZ /= l;
-            } else {
-                slideX = tx;
-                slideZ = tz;
-            }
-            slideV = speed();
-            haveDir = true;
-        }
-        sliding = true;
-
-        if (side != 0) {
-            if (lastSide != 0 && side != lastSide) {
-                surge = SLIDE_SURGE;                                 // the side changed: a quick step
-            }
-            lastSide = side;
-        }
-        float diff = MathHelper.wrapDegrees((float) Math.toDegrees(Math.atan2(tz, tx) - Math.atan2(slideZ, slideX)));
-        double a = Math.atan2(slideZ, slideX) + Math.toRadians(MathHelper.clamp(diff, -SLIDE_TURN, SLIDE_TURN));
-        slideX = Math.cos(a);
-        slideZ = Math.sin(a);
-
-        float target = SLIDE_SPEED + surge;
-        surge *= SLIDE_SURGE_FADE;
-        slideV = slideV < target ? Math.min(target, slideV + SLIDE_ACCEL) : Math.max(target, slideV - SLIDE_BRAKE);
-
-        float lf = localForward(slideX, slideZ, pyaw);
-        float ls = localSide(slideX, slideZ, pyaw);
-        curF = lf * slideV;
-        curS = ls * slideV;
-        float m = Math.min(1.0F, slideV);                           // the game takes input up to 1.0; the rest is a bonus
-        input.movementForward = lf * m;
-        input.movementSideways = ls * m;
-        setBoost(player, Math.max(0.0F, slideV - 1.0F));
-        if (player.isSprinting()) {
-            player.setSprinting(false);
-        }
-        return true;
     }
 
     // ------------------------------------------------------------ keys: sprint on Shift, sneak on Ctrl

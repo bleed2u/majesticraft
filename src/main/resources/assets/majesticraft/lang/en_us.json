@@ -129,5 +129,14 @@
   "menu.majesticraft.hud_single": "Singleplayer",
   "key.majesticraft.menu": "Open the main menu",
   "menu.majesticraft.shop_no_money": "Not enough cash",
-  "menu.majesticraft.shop_bought": "Bought: %s x%s"
+  "menu.majesticraft.shop_bought": "Bought: %s x%s",
+  "menu.majesticraft.no_coins": "Not enough CraftCoin",
+  "menu.majesticraft.no_cases": "You do not have that many cases",
+  "menu.majesticraft.case_bought": "Cases bought: %s x%s",
+  "menu.majesticraft.currency_bought": "Received: $%s",
+  "case.majesticraft.common": "Common case",
+  "case.majesticraft.weapons": "Weapons case",
+  "case.majesticraft.money": "Cash case",
+  "case.majesticraft.premium": "Premium case",
+  "item.majesticraft.special_carbine": "Special Carbine"
 }

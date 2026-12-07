@@ -44,6 +44,8 @@ public final class ItemInfo {
 
     private static final GunIcon CARBINE_ICON =
             new GunIcon(MajesticraftMod.id("textures/gui/inventory/m4a4.png"), 512, 187);
+    private static final GunIcon SPECIAL_CARBINE_ICON =
+            new GunIcon(MajesticraftMod.id("textures/gui/inventory/special_carbine.png"), 512, 187);
     private static final GunIcon REVOLVER_ICON =
             new GunIcon(MajesticraftMod.id("textures/gui/inventory/revolver.png"), 320, 159);
 
@@ -54,7 +56,7 @@ public final class ItemInfo {
 
     public static Size size(ItemStack stack) {
         Item item = stack.getItem();
-        if (item == MajesticraftMod.M4A4) {
+        if (item == MajesticraftMod.M4A4 || item == MajesticraftMod.SPECIAL_CARBINE) {
             return CARBINE;
         }
         if (item == MajesticraftMod.REVOLVER) {
@@ -79,6 +81,9 @@ public final class ItemInfo {
         if (item == MajesticraftMod.M4A4) {
             return CARBINE_ICON;
         }
+        if (item == MajesticraftMod.SPECIAL_CARBINE) {
+            return SPECIAL_CARBINE_ICON;
+        }
         if (item == MajesticraftMod.REVOLVER) {
             return REVOLVER_ICON;
         }
@@ -91,6 +96,9 @@ public final class ItemInfo {
         Item item = stack.getItem();
         if (item == MajesticraftMod.M4A4) {
             return 3.8;
+        }
+        if (item == MajesticraftMod.SPECIAL_CARBINE) {
+            return 3.2;
         }
         if (item == MajesticraftMod.REVOLVER) {
             return 1.1;

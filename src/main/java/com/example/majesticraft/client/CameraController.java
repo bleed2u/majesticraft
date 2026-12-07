@@ -158,8 +158,7 @@ public final class CameraController {
         float side = input.movementSideways;                       // positive = left
         float length = (float) Math.sqrt(forward * forward + side * side);
         float keys = Math.min(1.0F, length);                       // below 1 while sneaking / using an item
-        // while the slide runs the character faces the camera, like when aiming
-        boolean aiming = active && (facingCamera(client) || GtaMovement.sliding());
+        boolean aiming = active && facingCamera(client);
         // a gun in the hand and a mouse button held: aimed (slow) walking, in first person as well
         boolean gunAim = ShootInput.holdsGun(client) && client.currentScreen == null
                 && (client.options.useKey.isPressed() || client.options.attackKey.isPressed());

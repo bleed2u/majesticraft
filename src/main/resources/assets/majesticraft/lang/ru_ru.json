@@ -129,5 +129,14 @@
   "menu.majesticraft.hud_single": "Одиночная игра",
   "key.majesticraft.menu": "Открыть главное меню",
   "menu.majesticraft.shop_no_money": "Недостаточно наличных",
-  "menu.majesticraft.shop_bought": "Куплено: %s x%s"
+  "menu.majesticraft.shop_bought": "Куплено: %s x%s",
+  "menu.majesticraft.no_coins": "Недостаточно CraftCoin",
+  "menu.majesticraft.no_cases": "У вас нет столько кейсов",
+  "menu.majesticraft.case_bought": "Куплено кейсов: %s x%s",
+  "menu.majesticraft.currency_bought": "Получено: $%s",
+  "case.majesticraft.common": "Обычный кейс",
+  "case.majesticraft.weapons": "Оружейный кейс",
+  "case.majesticraft.money": "Денежный кейс",
+  "case.majesticraft.premium": "Премиум кейс",
+  "item.majesticraft.special_carbine": "Special Carbine"
 }

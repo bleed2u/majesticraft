@@ -59,12 +59,52 @@ public class MajesticraftClient implements ClientModInitializer {
                 (client, handler, buf, responseSender) -> {
                     long cash = buf.readLong();
                     long bank = buf.readLong();
+                    long coins = buf.readLong();
+                    int kinds = buf.readVarInt();
+                    java.util.Map<String, Integer> owned = new java.util.HashMap<>();
+                    for (int i = 0; i < kinds; i++) {
+                        String caseId = buf.readString(32);
+                        owned.put(caseId, buf.readVarInt());
+                    }
                     client.execute(() -> {
                         HudRenderer.cash = cash;
                         HudRenderer.bank = bank;
                         PauseMenuScreen.money = (int) Math.min(Integer.MAX_VALUE, cash);
+                        CraftWallet.coins = coins;
+                        CraftWallet.cases.clear();
+                        CraftWallet.cases.putAll(owned);
                     });
                 });
+
+        // the prizes of the cases this player has just opened (the menu plays the roulette)
+        ClientPlayNetworking.registerGlobalReceiver(com.example.majesticraft.economy.CaseSystem.CASE_RESULT_PACKET,
+                (client, handler, buf, responseSender) -> {
+                    String caseId = buf.readString(32);
+                    int[] won = new int[Math.max(0, Math.min(16, buf.readVarInt()))];
+                    for (int i = 0; i < won.length; i++) {
+                        won[i] = buf.readVarInt();
+                    }
+                    client.execute(() -> MajesticMenuScreen.onCaseResult(caseId, won));
+                });
+
+        // everybody's drops, for the strip over the cases
+        ClientPlayNetworking.registerGlobalReceiver(com.example.majesticraft.economy.CaseSystem.CASE_DROP_PACKET,
+                (client, handler, buf, responseSender) -> {
+                    String player = buf.readString(32);
+                    String caseId = buf.readString(32);
+                    int[] won = new int[Math.max(0, Math.min(16, buf.readVarInt()))];
+                    for (int i = 0; i < won.length; i++) {
+                        won[i] = buf.readVarInt();
+                    }
+                    client.execute(() -> {
+                        for (int index : won) {
+                            CraftWallet.addDrop(new CraftWallet.Drop(player, caseId, index));
+                        }
+                    });
+                });
+
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT
+                .register((handler, client) -> CraftWallet.clear());
 
         GunItem.clientShotListener = WeaponAnimations::onShot;
 

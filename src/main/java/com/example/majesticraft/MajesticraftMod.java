@@ -96,14 +96,19 @@ public class MajesticraftMod implements ModInitializer {
             9.0F, 10, 6, 34, 3.5F, 0.6F, 6.0F, false, REVOLVER_AMMO, REVOLVER_SHOT, REVOLVER_RELOAD));
     public static final GunItem M4A4 = item("m4a4", new GunItem(new Item.Settings().maxCount(1),
             4.0F, 2, 30, 38, 3.6F, 1.8F, 1.3F, true, RIFLE_AMMO, RIFLE_SHOT, RIFLE_RELOAD));
+    /** Special Carbine: slower than the Carbine Rifle, but harder hitting, more accurate and with less recoil. */
+    public static final GunItem SPECIAL_CARBINE = item("special_carbine", new GunItem(new Item.Settings().maxCount(1),
+            4.5F, 3, 30, 36, 3.8F, 1.2F, 1.0F, true, RIFLE_AMMO, RIFLE_SHOT, RIFLE_RELOAD));
 
     @Override
     public void onInitialize() {
         com.example.majesticraft.inventory.InventoryActions.register();
         com.example.majesticraft.economy.MoneyCommands.register();
+        com.example.majesticraft.economy.CaseSystem.register();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
             entries.add(REVOLVER);
             entries.add(M4A4);
+            entries.add(SPECIAL_CARBINE);
             entries.add(REVOLVER_AMMO);
             entries.add(RIFLE_AMMO);
         });
